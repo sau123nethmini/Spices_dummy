@@ -3,17 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Suvanda</title>
-<meta name="claude:search" content="Animated showcase website for Suvanda, a Sri Lankan spice, dried fruit and dried vegetable brand. A 3D jar opens, fills and changes label as you scroll. Includes a drying slider, product cards, product details and WhatsApp enquiry buttons. Bright yellow, red, pink and green.">
+<meta name="claude:search" content="Animated showcase website for Suvanda, a Sri Lankan spice, dried fruit and dried vegetable brand. A photographic glass jar opens, turns and shows twelve products as you scroll. Includes a drying slider, product cards, a page of all products with an enquiry list, and WhatsApp buttons. Bright yellow, pink, crimson and mint.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@700;800&family=Yaldevi:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="images/jar-pepper.webp">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="waiting">
 <a class="skip" href="#products">Skip to products</a>
 
-<!-- Fixed layers: colour, giant words, 3D jar -->
-<div id="bg" aria-hidden="true"><i></i></div>
+<!-- Opening screen -->
+<div id="intro" aria-hidden="true"><div class="disc"></div><svg viewBox="-100 -100 200 110"><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(-90.0)"/><path class="ray" d="M-5-50H5L11-72H-11Z" transform="rotate(-67.5)"/><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(-45.0)"/><path class="ray" d="M-5-50H5L11-72H-11Z" transform="rotate(-22.5)"/><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(0.0)"/><path class="ray" d="M-5-50H5L11-72H-11Z" transform="rotate(22.5)"/><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(45.0)"/><path class="ray" d="M-5-50H5L11-72H-11Z" transform="rotate(67.5)"/><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(90.0)"/><path class="half" d="M-40 0A40 40 0 0 1 40 0Z"/></svg><p>Suvanda <span lang="si">සුවඳ</span></p></div>
+<noscript><style>#intro{display:none}</style></noscript>
+
+<!-- Fixed layers: colour, giant words, jar -->
+<div id="bg" aria-hidden="true"><div id="burst"></div><i></i></div>
 <div id="words" aria-hidden="true"><b>Suvanda</b><b>Spices</b><b>Fruits</b><b>Veggies</b><b>Ayubowan</b></div>
 <canvas id="stage" aria-hidden="true"></canvas>
 
@@ -28,30 +33,30 @@
     <div class="hero-in">
       <h1>Ceylon spices, dried fruits and dried vegetables</h1>
       <div class="hero-side">
-        <p>Suvanda means fragrance in Sinhala. Scroll to open the jar.</p>
-        <a class="btn" href="#products">See all products</a>
+        <p>Suvanda means fragrance in Sinhala. Scroll to fill the jar.</p>
+        <div class="hero-act"><a class="btn" href="#shop">See all products</a><button class="btn line" id="spin">Spin the jar</button></div>
       </div>
     </div>
   </section>
 
-  <section class="harvest" id="spices" data-stage data-tone="light"><div class="pin">
+  <section class="harvest" id="spices" data-stage data-tone="dark"><div class="pin">
     <div class="say"><h2>Whole spices, kept whole</h2><p>Quills, pods, buds and berries. Grind them when you cook and the smell fills the kitchen.</p></div>
     <ul data-list="spice"></ul>
   </div></section>
 
-  <section class="harvest" id="fruits" data-stage data-tone="dark"><div class="pin">
+  <section class="harvest" id="fruits" data-stage data-tone="light"><div class="pin">
     <div class="say"><h2>Fruit with the water taken out</h2><p>Sliced ripe, then dried until chewy. The sweetness stays and gets stronger.</p></div>
     <ul data-list="fruit"></ul>
   </div></section>
 
-  <section class="harvest" id="veg" data-stage data-tone="light"><div class="pin">
+  <section class="harvest" id="veg" data-stage data-tone="dark"><div class="pin">
     <div class="say"><h2>Vegetables ready for the pot</h2><p>Washed, cut and dried. Drop them into a curry or soup and they soften again.</p></div>
     <ul data-list="veg"></ul>
   </div></section>
 
   <section class="drying" id="drying" data-tone="light">
     <div class="dry-in">
-      <canvas id="ring" role="img" aria-label="A pineapple ring that shrinks and darkens as it dries"></canvas>
+      <canvas id="ring" role="img" aria-label="Pineapple rings on a woven tray that shrink and turn golden brown as they dry"></canvas>
       <div>
         <h2>Watch a kilo of pineapple dry</h2>
         <p class="weight"><strong id="grams">1000 g</strong><span id="water">86% water</span></p>
@@ -69,10 +74,11 @@
       <div class="filters" role="group" aria-label="Filter products">
         <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="spice">Spices</button><button aria-pressed="false" data-f="fruit">Fruits</button><button aria-pressed="false" data-f="veg">Vegetables</button>
       </div>
+      <a class="btn see-all" href="#shop">View all products</a>
       <div class="arrows"><button id="prev" aria-label="Previous products">&#8592;</button><button id="next" aria-label="Next products">&#8594;</button></div>
     </div>
     <div id="rail" class="rail" tabindex="0" aria-label="Products"></div>
-    <p class="note">Sample products and jar designs. Replace them with the real range.</p>
+    <p class="note">Sample products and jar images. Replace them with the real range.</p>
   </section>
 
   <section class="order" id="order" data-stage data-tone="dark">
@@ -86,9 +92,22 @@
 
 <footer id="foot">
   <p class="logo">Suvanda <span lang="si">සුවඳ</span></p>
-  <nav aria-label="Footer"><a href="#spices">Spices</a><a href="#fruits">Fruits</a><a href="#veg">Vegetables</a><a href="#products">Products</a><a href="#order">Order</a></nav>
+  <nav aria-label="Footer"><a href="#spices">Spices</a><a href="#fruits">Fruits</a><a href="#veg">Vegetables</a><a href="#shop">All products</a><a href="#order">Order</a></nav>
   <p>Colombo, Sri Lanka</p>
 </footer>
+
+<!-- Products page, opened with #shop -->
+<div id="shop" hidden>
+  <header class="shop-top"><a class="logo" href="#home">Suvanda <span lang="si">සුවඳ</span></a><a class="btn" href="#products">Back to home page</a></header>
+  <div class="shop-hero">
+    <h2 id="shop-title" tabindex="-1">All products</h2>
+    <p>Add the jars you like to your list, then send it to us in one WhatsApp message.</p>
+    <div class="filters" role="group" aria-label="Filter products"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="spice">Spices</button><button aria-pressed="false" data-f="fruit">Fruits</button><button aria-pressed="false" data-f="veg">Vegetables</button></div>
+  </div>
+  <div id="shop-list"></div>
+  <p class="note shop-note">Sample products and jar images. Replace them with the real range.</p>
+</div>
+<div id="pick-bar"><p><strong id="pick-count" aria-live="polite"></strong><span id="pick-names"></span></p><button class="btn line" id="pick-clear">Clear</button><a class="btn" id="pick-send">Send list on WhatsApp</a></div>
 
 <div id="detail" role="dialog" aria-modal="true" aria-labelledby="d-name" hidden>
   <button class="btn" id="d-close">Close</button>
@@ -96,13 +115,12 @@
   <div class="d-text">
     <h2 id="d-name"></h2><p id="d-si" lang="si"></p><p id="d-about"></p>
     <h3>Good in</h3><ul id="d-uses"></ul>
-    <div class="d-act"><a class="btn big" id="d-wa">Ask on WhatsApp</a><button class="btn line" id="d-next">Next jar</button></div>
+    <div class="d-act"><a class="btn big" id="d-wa">Ask on WhatsApp</a><button class="btn line" id="d-pick" data-pick="">Add to my list</button><button class="btn line" id="d-next">Next jar</button></div>
   </div>
 </div>
 <div id="pill" aria-hidden="true">Open the jar</div>
 <canvas id="powder" aria-hidden="true"></canvas>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
